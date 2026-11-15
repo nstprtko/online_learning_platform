@@ -12,6 +12,8 @@ public class PaymentPurchase
     public PaymentCard CardDetails { get; private set; }
     public string Status { get; private set; }
 
+    private PaymentPurchase() { }
+
     public PaymentPurchase(Guid studentId, decimal amount, PaymentCard cardDetails)
     {
         if (amount <= 0) 

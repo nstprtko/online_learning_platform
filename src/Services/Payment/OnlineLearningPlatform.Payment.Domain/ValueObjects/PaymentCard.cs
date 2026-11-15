@@ -9,6 +9,8 @@ public class PaymentCard
     public string Number { get; private set; }
     public string Issuer { get; private set; }
 
+    private PaymentCard() { }
+
     public PaymentCard(string rawCardNumber)
     {
         if (!ValidateCard(rawCardNumber))

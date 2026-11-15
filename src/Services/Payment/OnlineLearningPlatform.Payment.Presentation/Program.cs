@@ -1,18 +1,22 @@
-using Microsoft.AspNetCore.Builder;
-using Microsoft.Extensions.DependencyInjection;
-using OnlineLearningPlatform.Payment.Application;
-using OnlineLearningPlatform.Payment.Application.Contracts;
-using OnlineLearningPlatform.Payment.Presentation.Infrastructure;
+using OnlineLearningPlatform.Payment.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.AddOpenApi();
 
-builder.Services.AddScoped<IPaymentService, PaymentService>();
-
-builder.Services.AddSingleton<IPaymentRepository, InMemoryPaymentRepository>();
+builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+}
+
+app.UseHttpsRedirection();
+
+app.UseAuthorization();
 
 app.MapControllers();
 

@@ -8,10 +8,15 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.14" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.0">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\OnlineLearningPlatform.Assessment.Application\OnlineLearningPlatform.Assessment.Application.csproj" />
+    <ProjectReference Include="..\OnlineLearningPlatform.Assessment.Infrastructure\OnlineLearningPlatform.Assessment.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

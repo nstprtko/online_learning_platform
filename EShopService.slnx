@@ -1,4 +1,17 @@
 <Solution>
+  <Folder Name="/Services/" />
+  <Folder Name="/Services/Assessment/">
+    <Project Path="src/Services/Assessment/OnlineLearningPlatform.Assessment.Infrastructure/OnlineLearningPlatform.Assessment.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Services/Learning/">
+    <Project Path="src/Services/Learning/OnlineLearningPlatform.Learning.Infrastructure/OnlineLearningPlatform.Learning.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Services/Payment/">
+    <Project Path="src/Services/Payment/OnlineLearningPlatform.Payment.Infrastructure/OnlineLearningPlatform.Payment.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Services/ProgressAndCertification/">
+    <Project Path="src/Services/ProgressAndCertification/OnlineLearningPlatform.ProgressAndCertification.Infrastructure/OnlineLearningPlatform.ProgressAndCertification.Infrastructure.csproj" />
+  </Folder>
   <Folder Name="/src/" />
   <Folder Name="/src/Services/" />
   <Folder Name="/src/Services/Assessment/">
