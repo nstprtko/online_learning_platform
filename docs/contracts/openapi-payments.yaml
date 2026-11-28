@@ -1,0 +1,325 @@
+openapi: 3.1.0
+info:
+  title: Payment Microservice API
+  version: 1.0.0
+servers:
+  - url: http://localhost:5120
+    description: Local development environment
+  - url: http://payment-api:8080
+    description: Docker Compose internal network
+
+paths:
+  /api/v1/payments/authorizations:
+    post:
+      operationId: authorizePayment
+      summary: Initiates and authorizes a payment for a purchase
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKeyHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthorizePaymentRequest'
+            examples:
+              validPlnPayment:
+                summary: Standard payment authorization in PLN
+                value:
+                  purchaseId: "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+                  amount: 150.00
+                  currency: "PLN"
+                  paymentToken: "tok_visa_4242_masked"
+      responses:
+        '200':
+          description: Payment processed (Completed or Rejected by gateway)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentAuthorizationResponse'
+        '400':
+          description: Validation error (invalid Money amount/currency or missing Idempotency-Key)
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '404':
+          description: Referenced purchase was not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '409':
+          description: Idempotency-Key conflict with different request payload
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '422':
+          description: Domain invariant violated (e.g. PaymentAlreadyProcessedException)
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '503':
+          description: External Payment Gateway / Bank temporarily unavailable
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+
+  /api/v1/payments/{paymentId}:
+    get:
+      operationId: getPaymentStatus
+      summary: Retrieves current payment status and details
+      parameters:
+        - name: paymentId
+          in: path
+          required: true
+          description: Unique identifier of the Payment aggregate (PaymentId)
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Current state of the Payment aggregate
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentDetailsResponse'
+        '400':
+          description: Malformed paymentId UUID
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '404':
+          description: Payment not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '409':
+          description: State conflict while reading payment resource
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '422':
+          description: Domain validation error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '503':
+          description: Service temporarily unavailable
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+
+  /api/v1/payments/{paymentId}/refunds:
+    post:
+      operationId: refundPayment
+      summary: Requests a refund for a completed payment
+      parameters:
+        - name: paymentId
+          in: path
+          required: true
+          description: Unique identifier of the Completed Payment aggregate (PaymentId)
+          schema:
+            type: string
+            format: uuid
+        - $ref: '#/components/parameters/IdempotencyKeyHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefundPaymentRequest'
+            examples:
+              validRefund:
+                summary: Valid refund request within allowed window
+                value:
+                  reason: "Student requested withdrawal within 14 days"
+      responses:
+        '200':
+          description: Refund initiated (state transitioned to RefundPending)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentDetailsResponse'
+        '400':
+          description: Invalid refund request or missing Idempotency-Key
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '404':
+          description: Payment not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '409':
+          description: Idempotency-Key conflict
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '422':
+          description: Invalid state transition (InvalidStateTransitionException — payment is not Completed)
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '503':
+          description: External bank refund service unavailable
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+
+components:
+  parameters:
+    IdempotencyKeyHeader:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Unique UUID key preventing duplicate charges or duplicate refunds on retries.
+      schema:
+        type: string
+        format: uuid
+
+  schemas:
+    AuthorizePaymentRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - purchaseId
+        - amount
+        - currency
+        - paymentToken
+      properties:
+        purchaseId:
+          type: string
+          format: uuid
+          description: Identifier of the Purchase aggregate (PurchaseId)
+        amount:
+          type: number
+          format: decimal
+          minimum: 0.01
+          maximum: 100000.00
+          description: Payment amount strictly greater than zero (Money.Amount invariant)
+        currency:
+          type: string
+          pattern: '^[A-Z]{3}$'
+          description: Three-letter uppercase ISO-4217 currency code (Money.Currency)
+          examples:
+            - "PLN"
+        paymentToken:
+          type: string
+          minLength: 8
+          maxLength: 128
+          description: Tokenized payment card reference (raw PAN is never transmitted)
+
+    RefundPaymentRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - reason
+      properties:
+        reason:
+          type: string
+          minLength: 3
+          maxLength: 250
+          description: Business rationale for requesting the refund
+
+    PaymentAuthorizationResponse:
+      type: object
+      required:
+        - paymentId
+        - purchaseId
+        - status
+        - failureCode
+        - processedAtUtc
+      properties:
+        paymentId:
+          type: string
+          format: uuid
+        purchaseId:
+          type: string
+          format: uuid
+        status:
+          $ref: '#/components/schemas/PaymentStatus'
+        failureCode:
+          type:
+            - string
+            - 'null'
+          description: Domain failure code when Rejected, or null when Completed
+        processedAtUtc:
+          type: string
+          format: date-time
+
+    PaymentDetailsResponse:
+      type: object
+      required:
+        - paymentId
+        - purchaseId
+        - amount
+        - currency
+        - status
+        - updatedAtUtc
+      properties:
+        paymentId:
+          type: string
+          format: uuid
+        purchaseId:
+          type: string
+          format: uuid
+        amount:
+          type: number
+          format: decimal
+          minimum: 0.01
+        currency:
+          type: string
+          pattern: '^[A-Z]{3}$'
+        status:
+          $ref: '#/components/schemas/PaymentStatus'
+        updatedAtUtc:
+          type: string
+          format: date-time
+
+    PaymentStatus:
+      type: string
+      enum:
+        - Initiated
+        - Completed
+        - Rejected
+        - RefundPending
+        - Refunded
+
+    ProblemDetails:
+      type: object
+      required:
+        - type
+        - title
+        - status
+        - errorCode
+      properties:
+        type:
+          type: string
+          format: uri
+          examples:
+            - "https://onlinelearningplatform.local/errors/payment-already-processed"
+        title:
+          type: string
+        status:
+          type: integer
+          format: int32
+        detail:
+          type: string
+        instance:
+          type: string
+        errorCode:
+          type: string
+          description: Machine-readable domain exception code (e.g. payment.invalid_amount)
