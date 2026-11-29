@@ -88,11 +88,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/anastasiiaprytyko/online platform/online_learning_platform/EShopService/EShopService.csproj",
+      "projectUniqueName": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/EShopService/EShopService.csproj",
       "projectName": "EShopService",
-      "projectPath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/EShopService/EShopService.csproj",
+      "projectPath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/EShopService/EShopService.csproj",
       "packagesPath": "/Users/anastasiiaprytyko/.nuget/packages/",
-      "outputPath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/EShopService/obj/",
+      "outputPath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/EShopService/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/anastasiiaprytyko/.nuget/NuGet/NuGet.Config"

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "qzbSXBgduRE=",
+  "dgSpecHash": "nP7kCNDA9Zs=",
   "success": true,
-  "projectFilePath": "/workspaces/online_learning_platform/src/Services/CourseCatalog/OnlineLearningPlatform.CourseCatalog.Domain/OnlineLearningPlatform.CourseCatalog.Domain.csproj",
+  "projectFilePath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/CourseCatalog/OnlineLearningPlatform.CourseCatalog.Domain/OnlineLearningPlatform.CourseCatalog.Domain.csproj",
   "expectedPackageFiles": [],
   "logs": []
 }

@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "V4gdtARuNg0=",
+  "dgSpecHash": "XLA6zXHegpI=",
   "success": true,
-  "projectFilePath": "/workspaces/online_learning_platform/src/Services/Enrollment/OnlineLearningPlatform.Enrollment.Presentation/OnlineLearningPlatform.Enrollment.Presentation.csproj",
+  "projectFilePath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/Enrollment/OnlineLearningPlatform.Enrollment.Presentation/OnlineLearningPlatform.Enrollment.Presentation.csproj",
   "expectedPackageFiles": [
-    "/home/vscode/.nuget/packages/microsoft.aspnetcore.openapi/10.0.14/microsoft.aspnetcore.openapi.10.0.14.nupkg.sha512",
-    "/home/vscode/.nuget/packages/microsoft.openapi/2.12.2/microsoft.openapi.2.12.2.nupkg.sha512"
+    "/Users/anastasiiaprytyko/.nuget/packages/microsoft.aspnetcore.openapi/10.0.14/microsoft.aspnetcore.openapi.10.0.14.nupkg.sha512",
+    "/Users/anastasiiaprytyko/.nuget/packages/microsoft.openapi/2.12.2/microsoft.openapi.2.12.2.nupkg.sha512"
   ],
   "logs": []
 }

@@ -410,10 +410,14 @@
           "System.Security.Cryptography.Pkcs": "9.0.11"
         },
         "compile": {
-          "ref/net9.0/Microsoft.Data.SqlClient.dll": {}
+          "ref/net9.0/Microsoft.Data.SqlClient.dll": {
+            "related": ".xml"
+          }
         },
         "runtime": {
-          "lib/net9.0/Microsoft.Data.SqlClient.dll": {}
+          "lib/net9.0/Microsoft.Data.SqlClient.dll": {
+            "related": ".xml"
+          }
         },
         "resource": {
           "lib/net9.0/cs/Microsoft.Data.SqlClient.resources.dll": {
@@ -491,10 +495,14 @@
           "Microsoft.EntityFrameworkCore.Analyzers": "10.0.14"
         },
         "compile": {
-          "lib/net10.0/Microsoft.EntityFrameworkCore.dll": {}
+          "lib/net10.0/Microsoft.EntityFrameworkCore.dll": {
+            "related": ".xml"
+          }
         },
         "runtime": {
-          "lib/net10.0/Microsoft.EntityFrameworkCore.dll": {}
+          "lib/net10.0/Microsoft.EntityFrameworkCore.dll": {
+            "related": ".xml"
+          }
         },
         "build": {
           "buildTransitive/net10.0/Microsoft.EntityFrameworkCore.props": {}
@@ -503,10 +511,14 @@
       "Microsoft.EntityFrameworkCore.Abstractions/10.0.14": {
         "type": "package",
         "compile": {
-          "lib/net10.0/Microsoft.EntityFrameworkCore.Abstractions.dll": {}
+          "lib/net10.0/Microsoft.EntityFrameworkCore.Abstractions.dll": {
+            "related": ".xml"
+          }
         },
         "runtime": {
-          "lib/net10.0/Microsoft.EntityFrameworkCore.Abstractions.dll": {}
+          "lib/net10.0/Microsoft.EntityFrameworkCore.Abstractions.dll": {
+            "related": ".xml"
+          }
         }
       },
       "Microsoft.EntityFrameworkCore.Analyzers/10.0.14": {
@@ -541,10 +553,14 @@
           "Microsoft.EntityFrameworkCore": "10.0.14"
         },
         "compile": {
-          "lib/net10.0/Microsoft.EntityFrameworkCore.InMemory.dll": {}
+          "lib/net10.0/Microsoft.EntityFrameworkCore.InMemory.dll": {
+            "related": ".xml"
+          }
         },
         "runtime": {
-          "lib/net10.0/Microsoft.EntityFrameworkCore.InMemory.dll": {}
+          "lib/net10.0/Microsoft.EntityFrameworkCore.InMemory.dll": {
+            "related": ".xml"
+          }
         }
       },
       "Microsoft.EntityFrameworkCore.Relational/10.0.14": {
@@ -553,10 +569,14 @@
           "Microsoft.EntityFrameworkCore": "10.0.14"
         },
         "compile": {
-          "lib/net10.0/Microsoft.EntityFrameworkCore.Relational.dll": {}
+          "lib/net10.0/Microsoft.EntityFrameworkCore.Relational.dll": {
+            "related": ".xml"
+          }
         },
         "runtime": {
-          "lib/net10.0/Microsoft.EntityFrameworkCore.Relational.dll": {}
+          "lib/net10.0/Microsoft.EntityFrameworkCore.Relational.dll": {
+            "related": ".xml"
+          }
         }
       },
       "Microsoft.EntityFrameworkCore.SqlServer/10.0.14": {
@@ -566,10 +586,14 @@
           "Microsoft.EntityFrameworkCore.Relational": "10.0.14"
         },
         "compile": {
-          "lib/net10.0/Microsoft.EntityFrameworkCore.SqlServer.dll": {}
+          "lib/net10.0/Microsoft.EntityFrameworkCore.SqlServer.dll": {
+            "related": ".xml"
+          }
         },
         "runtime": {
-          "lib/net10.0/Microsoft.EntityFrameworkCore.SqlServer.dll": {}
+          "lib/net10.0/Microsoft.EntityFrameworkCore.SqlServer.dll": {
+            "related": ".xml"
+          }
         }
       },
       "Microsoft.Extensions.DependencyModel/10.0.14": {
@@ -590,10 +614,14 @@
           "Microsoft.IdentityModel.Abstractions": "8.14.0"
         },
         "compile": {
-          "lib/net8.0/Microsoft.Identity.Client.dll": {}
+          "lib/net8.0/Microsoft.Identity.Client.dll": {
+            "related": ".xml"
+          }
         },
         "runtime": {
-          "lib/net8.0/Microsoft.Identity.Client.dll": {}
+          "lib/net8.0/Microsoft.Identity.Client.dll": {
+            "related": ".xml"
+          }
         }
       },
       "Microsoft.Identity.Client.Broker/4.84.2": {
@@ -603,10 +631,14 @@
           "Microsoft.Identity.Client.NativeInterop": "0.20.6"
         },
         "compile": {
-          "lib/netstandard2.0/Microsoft.Identity.Client.Broker.dll": {}
+          "lib/netstandard2.0/Microsoft.Identity.Client.Broker.dll": {
+            "related": ".xml"
+          }
         },
         "runtime": {
-          "lib/netstandard2.0/Microsoft.Identity.Client.Broker.dll": {}
+          "lib/netstandard2.0/Microsoft.Identity.Client.Broker.dll": {
+            "related": ".xml"
+          }
         }
       },
       "Microsoft.Identity.Client.Extensions.Msal/4.78.0": {
@@ -616,10 +648,14 @@
           "System.Security.Cryptography.ProtectedData": "4.5.0"
         },
         "compile": {
-          "lib/net8.0/Microsoft.Identity.Client.Extensions.Msal.dll": {}
+          "lib/net8.0/Microsoft.Identity.Client.Extensions.Msal.dll": {
+            "related": ".xml"
+          }
         },
         "runtime": {
-          "lib/net8.0/Microsoft.Identity.Client.Extensions.Msal.dll": {}
+          "lib/net8.0/Microsoft.Identity.Client.Extensions.Msal.dll": {
+            "related": ".xml"
+          }
         }
       },
       "Microsoft.Identity.Client.NativeInterop/0.20.6": {
@@ -663,10 +699,14 @@
       "Microsoft.IdentityModel.Abstractions/8.14.0": {
         "type": "package",
         "compile": {
-          "lib/net9.0/Microsoft.IdentityModel.Abstractions.dll": {}
+          "lib/net9.0/Microsoft.IdentityModel.Abstractions.dll": {
+            "related": ".xml"
+          }
         },
         "runtime": {
-          "lib/net9.0/Microsoft.IdentityModel.Abstractions.dll": {}
+          "lib/net9.0/Microsoft.IdentityModel.Abstractions.dll": {
+            "related": ".xml"
+          }
         }
       },
       "Microsoft.IdentityModel.JsonWebTokens/7.7.1": {
@@ -675,10 +715,14 @@
           "Microsoft.IdentityModel.Tokens": "7.7.1"
         },
         "compile": {
-          "lib/net8.0/Microsoft.IdentityModel.JsonWebTokens.dll": {}
+          "lib/net8.0/Microsoft.IdentityModel.JsonWebTokens.dll": {
+            "related": ".xml"
+          }
         },
         "runtime": {
-          "lib/net8.0/Microsoft.IdentityModel.JsonWebTokens.dll": {}
+          "lib/net8.0/Microsoft.IdentityModel.JsonWebTokens.dll": {
+            "related": ".xml"
+          }
         }
       },
       "Microsoft.IdentityModel.Logging/7.7.1": {
@@ -687,10 +731,14 @@
           "Microsoft.IdentityModel.Abstractions": "7.7.1"
         },
         "compile": {
-          "lib/net8.0/Microsoft.IdentityModel.Logging.dll": {}
+          "lib/net8.0/Microsoft.IdentityModel.Logging.dll": {
+            "related": ".xml"
+          }
         },
         "runtime": {
-          "lib/net8.0/Microsoft.IdentityModel.Logging.dll": {}
+          "lib/net8.0/Microsoft.IdentityModel.Logging.dll": {
+            "related": ".xml"
+          }
         }
       },
       "Microsoft.IdentityModel.Protocols/7.7.1": {
@@ -699,10 +747,14 @@
           "Microsoft.IdentityModel.Tokens": "7.7.1"
         },
         "compile": {
-          "lib/net8.0/Microsoft.IdentityModel.Protocols.dll": {}
+          "lib/net8.0/Microsoft.IdentityModel.Protocols.dll": {
+            "related": ".xml"
+          }
         },
         "runtime": {
-          "lib/net8.0/Microsoft.IdentityModel.Protocols.dll": {}
+          "lib/net8.0/Microsoft.IdentityModel.Protocols.dll": {
+            "related": ".xml"
+          }
         }
       },
       "Microsoft.IdentityModel.Protocols.OpenIdConnect/7.7.1": {
@@ -712,10 +764,14 @@
           "System.IdentityModel.Tokens.Jwt": "7.7.1"
         },
         "compile": {
-          "lib/net8.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll": {}
+          "lib/net8.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll": {
+            "related": ".xml"
+          }
         },
         "runtime": {
-          "lib/net8.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll": {}
+          "lib/net8.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll": {
+            "related": ".xml"
+          }
         }
       },
       "Microsoft.IdentityModel.Tokens/7.7.1": {
@@ -724,10 +780,14 @@
           "Microsoft.IdentityModel.Logging": "7.7.1"
         },
         "compile": {
-          "lib/net8.0/Microsoft.IdentityModel.Tokens.dll": {}
+          "lib/net8.0/Microsoft.IdentityModel.Tokens.dll": {
+            "related": ".xml"
+          }
         },
         "runtime": {
-          "lib/net8.0/Microsoft.IdentityModel.Tokens.dll": {}
+          "lib/net8.0/Microsoft.IdentityModel.Tokens.dll": {
+            "related": ".xml"
+          }
         }
       },
       "Microsoft.OpenApi/2.12.2": {
@@ -747,12 +807,12 @@
         "type": "package",
         "compile": {
           "lib/netstandard2.0/Microsoft.SqlServer.Server.dll": {
-            "related": ".pdb"
+            "related": ".pdb;.xml"
           }
         },
         "runtime": {
           "lib/netstandard2.0/Microsoft.SqlServer.Server.dll": {
-            "related": ".pdb"
+            "related": ".pdb;.xml"
           }
         }
       },
@@ -795,10 +855,14 @@
           "System.Memory.Data": "8.0.1"
         },
         "compile": {
-          "lib/net9.0/System.ClientModel.dll": {}
+          "lib/net9.0/System.ClientModel.dll": {
+            "related": ".xml"
+          }
         },
         "runtime": {
-          "lib/net9.0/System.ClientModel.dll": {}
+          "lib/net9.0/System.ClientModel.dll": {
+            "related": ".xml"
+          }
         }
       },
       "System.CodeDom/6.0.0": {
@@ -909,10 +973,14 @@
           "System.Security.Cryptography.ProtectedData": "9.0.11"
         },
         "compile": {
-          "lib/net9.0/_._": {}
+          "lib/net9.0/_._": {
+            "related": ".xml"
+          }
         },
         "runtime": {
-          "lib/net9.0/System.Configuration.ConfigurationManager.dll": {}
+          "lib/net9.0/System.Configuration.ConfigurationManager.dll": {
+            "related": ".xml"
+          }
         },
         "build": {
           "buildTransitive/net8.0/_._": {}
@@ -925,19 +993,27 @@
           "Microsoft.IdentityModel.Tokens": "7.7.1"
         },
         "compile": {
-          "lib/net8.0/System.IdentityModel.Tokens.Jwt.dll": {}
+          "lib/net8.0/System.IdentityModel.Tokens.Jwt.dll": {
+            "related": ".xml"
+          }
         },
         "runtime": {
-          "lib/net8.0/System.IdentityModel.Tokens.Jwt.dll": {}
+          "lib/net8.0/System.IdentityModel.Tokens.Jwt.dll": {
+            "related": ".xml"
+          }
         }
       },
       "System.Memory.Data/8.0.1": {
         "type": "package",
         "compile": {
-          "lib/net8.0/System.Memory.Data.dll": {}
+          "lib/net8.0/System.Memory.Data.dll": {
+            "related": ".xml"
+          }
         },
         "runtime": {
-          "lib/net8.0/System.Memory.Data.dll": {}
+          "lib/net8.0/System.Memory.Data.dll": {
+            "related": ".xml"
+          }
         },
         "build": {
           "buildTransitive/net6.0/_._": {}
@@ -946,10 +1022,14 @@
       "System.Security.Cryptography.Pkcs/9.0.21": {
         "type": "package",
         "compile": {
-          "lib/net9.0/System.Security.Cryptography.Pkcs.dll": {}
+          "lib/net9.0/System.Security.Cryptography.Pkcs.dll": {
+            "related": ".xml"
+          }
         },
         "runtime": {
-          "lib/net9.0/System.Security.Cryptography.Pkcs.dll": {}
+          "lib/net9.0/System.Security.Cryptography.Pkcs.dll": {
+            "related": ".xml"
+          }
         },
         "build": {
           "buildTransitive/net8.0/_._": {}
@@ -964,10 +1044,14 @@
       "System.Security.Cryptography.ProtectedData/9.0.11": {
         "type": "package",
         "compile": {
-          "lib/net9.0/System.Security.Cryptography.ProtectedData.dll": {}
+          "lib/net9.0/System.Security.Cryptography.ProtectedData.dll": {
+            "related": ".xml"
+          }
         },
         "runtime": {
-          "lib/net9.0/System.Security.Cryptography.ProtectedData.dll": {}
+          "lib/net9.0/System.Security.Cryptography.ProtectedData.dll": {
+            "related": ".xml"
+          }
         },
         "build": {
           "buildTransitive/net8.0/_._": {}
@@ -2964,19 +3048,19 @@
     ]
   },
   "packageFolders": {
-    "/home/vscode/.nuget/packages/": {}
+    "/Users/anastasiiaprytyko/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/workspaces/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Presentation/OnlineLearningPlatform.CourseManagement.Presentation.csproj",
+      "projectUniqueName": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Presentation/OnlineLearningPlatform.CourseManagement.Presentation.csproj",
       "projectName": "OnlineLearningPlatform.CourseManagement.Presentation",
-      "projectPath": "/workspaces/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Presentation/OnlineLearningPlatform.CourseManagement.Presentation.csproj",
-      "packagesPath": "/home/vscode/.nuget/packages/",
-      "outputPath": "/workspaces/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Presentation/obj/",
+      "projectPath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Presentation/OnlineLearningPlatform.CourseManagement.Presentation.csproj",
+      "packagesPath": "/Users/anastasiiaprytyko/.nuget/packages/",
+      "outputPath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Presentation/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/home/vscode/.nuget/NuGet/NuGet.Config"
+        "/Users/anastasiiaprytyko/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
@@ -2989,14 +3073,14 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "/workspaces/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Application/OnlineLearningPlatform.CourseManagement.Application.csproj": {
-              "projectPath": "/workspaces/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Application/OnlineLearningPlatform.CourseManagement.Application.csproj"
+            "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Application/OnlineLearningPlatform.CourseManagement.Application.csproj": {
+              "projectPath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Application/OnlineLearningPlatform.CourseManagement.Application.csproj"
             },
-            "/workspaces/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Domain/OnlineLearningPlatform.CourseManagement.Domain.csproj": {
-              "projectPath": "/workspaces/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Domain/OnlineLearningPlatform.CourseManagement.Domain.csproj"
+            "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Domain/OnlineLearningPlatform.CourseManagement.Domain.csproj": {
+              "projectPath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Domain/OnlineLearningPlatform.CourseManagement.Domain.csproj"
             },
-            "/workspaces/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Infrastructure/OnlineLearningPlatform.CourseManagement.Infrastructure.csproj": {
-              "projectPath": "/workspaces/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Infrastructure/OnlineLearningPlatform.CourseManagement.Infrastructure.csproj"
+            "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Infrastructure/OnlineLearningPlatform.CourseManagement.Infrastructure.csproj": {
+              "projectPath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Infrastructure/OnlineLearningPlatform.CourseManagement.Infrastructure.csproj"
             }
           }
         }
@@ -3048,7 +3132,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.403/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.401/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.AspNetCore": "(,10.0.32767]",
           "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

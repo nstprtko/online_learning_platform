@@ -1,10 +1,10 @@
+
 {
   "name": "dotnet-10-dev-with-infra",
   "dockerComposeFile": "docker-compose.yml",
   "service": "dev",
   "workspaceFolder": "/workspaces/online_learning_platform",
   "runServices": [
-    "mssql",
     "kafka",
     "minio"
   ],
@@ -19,15 +19,11 @@
     }
   },
   "forwardPorts": [
-    1433,
     9094,
     9000,
     9001
   ],
   "portsAttributes": {
-    "1433": {
-      "label": "MSSQL"
-    },
     "9094": {
       "label": "Kafka (host)"
     },

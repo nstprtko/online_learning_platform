@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "/workspaces/online_learning_platform/src/Services/StudentAccount/OnlineLearningPlatform.StudentAccount.Domain/OnlineLearningPlatform.StudentAccount.Domain.csproj": {}
+    "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/StudentAccount/OnlineLearningPlatform.StudentAccount.Domain/OnlineLearningPlatform.StudentAccount.Domain.csproj": {}
   },
   "projects": {
-    "/workspaces/online_learning_platform/src/Services/StudentAccount/OnlineLearningPlatform.StudentAccount.Domain/OnlineLearningPlatform.StudentAccount.Domain.csproj": {
+    "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/StudentAccount/OnlineLearningPlatform.StudentAccount.Domain/OnlineLearningPlatform.StudentAccount.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/workspaces/online_learning_platform/src/Services/StudentAccount/OnlineLearningPlatform.StudentAccount.Domain/OnlineLearningPlatform.StudentAccount.Domain.csproj",
+        "projectUniqueName": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/StudentAccount/OnlineLearningPlatform.StudentAccount.Domain/OnlineLearningPlatform.StudentAccount.Domain.csproj",
         "projectName": "OnlineLearningPlatform.StudentAccount.Domain",
-        "projectPath": "/workspaces/online_learning_platform/src/Services/StudentAccount/OnlineLearningPlatform.StudentAccount.Domain/OnlineLearningPlatform.StudentAccount.Domain.csproj",
-        "packagesPath": "/home/vscode/.nuget/packages/",
-        "outputPath": "/workspaces/online_learning_platform/src/Services/StudentAccount/OnlineLearningPlatform.StudentAccount.Domain/obj/",
+        "projectPath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/StudentAccount/OnlineLearningPlatform.StudentAccount.Domain/OnlineLearningPlatform.StudentAccount.Domain.csproj",
+        "packagesPath": "/Users/anastasiiaprytyko/.nuget/packages/",
+        "outputPath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/StudentAccount/OnlineLearningPlatform.StudentAccount.Domain/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/vscode/.nuget/NuGet/NuGet.Config"
+          "/Users/anastasiiaprytyko/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
@@ -61,7 +61,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.403/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.401/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
