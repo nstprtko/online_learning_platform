@@ -930,19 +930,19 @@
     ]
   },
   "packageFolders": {
-    "/home/vscode/.nuget/packages/": {}
+    "/Users/anastasiiaprytyko/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/workspaces/online_learning_platform/tests/Enrollment/OnlineLearningPlatform.Enrollment.Domain.Tests/OnlineLearningPlatform.Enrollment.Domain.Tests.csproj",
+      "projectUniqueName": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/tests/Enrollment/OnlineLearningPlatform.Enrollment.Domain.Tests/OnlineLearningPlatform.Enrollment.Domain.Tests.csproj",
       "projectName": "OnlineLearningPlatform.Enrollment.Domain.Tests",
-      "projectPath": "/workspaces/online_learning_platform/tests/Enrollment/OnlineLearningPlatform.Enrollment.Domain.Tests/OnlineLearningPlatform.Enrollment.Domain.Tests.csproj",
-      "packagesPath": "/home/vscode/.nuget/packages/",
-      "outputPath": "/workspaces/online_learning_platform/tests/Enrollment/OnlineLearningPlatform.Enrollment.Domain.Tests/obj/",
+      "projectPath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/tests/Enrollment/OnlineLearningPlatform.Enrollment.Domain.Tests/OnlineLearningPlatform.Enrollment.Domain.Tests.csproj",
+      "packagesPath": "/Users/anastasiiaprytyko/.nuget/packages/",
+      "outputPath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/tests/Enrollment/OnlineLearningPlatform.Enrollment.Domain.Tests/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/home/vscode/.nuget/NuGet/NuGet.Config"
+        "/Users/anastasiiaprytyko/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
@@ -955,8 +955,8 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "/workspaces/online_learning_platform/src/Services/Enrollment/OnlineLearningPlatform.Enrollment.Domain/OnlineLearningPlatform.Enrollment.Domain.csproj": {
-              "projectPath": "/workspaces/online_learning_platform/src/Services/Enrollment/OnlineLearningPlatform.Enrollment.Domain/OnlineLearningPlatform.Enrollment.Domain.csproj"
+            "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/Enrollment/OnlineLearningPlatform.Enrollment.Domain/OnlineLearningPlatform.Enrollment.Domain.csproj": {
+              "projectPath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/Enrollment/OnlineLearningPlatform.Enrollment.Domain/OnlineLearningPlatform.Enrollment.Domain.csproj"
             }
           }
         }
@@ -1011,7 +1011,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.403/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.401/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",

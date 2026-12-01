@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "/workspaces/online_learning_platform/tests/CourseManagement/OnlineLearningPlatform.CourseManagement.Application.Tests/OnlineLearningPlatform.CourseManagement.Application.Tests.csproj": {}
+    "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/tests/CourseManagement/OnlineLearningPlatform.CourseManagement.Application.Tests/OnlineLearningPlatform.CourseManagement.Application.Tests.csproj": {}
   },
   "projects": {
-    "/workspaces/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Application/OnlineLearningPlatform.CourseManagement.Application.csproj": {
+    "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Application/OnlineLearningPlatform.CourseManagement.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/workspaces/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Application/OnlineLearningPlatform.CourseManagement.Application.csproj",
+        "projectUniqueName": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Application/OnlineLearningPlatform.CourseManagement.Application.csproj",
         "projectName": "OnlineLearningPlatform.CourseManagement.Application",
-        "projectPath": "/workspaces/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Application/OnlineLearningPlatform.CourseManagement.Application.csproj",
-        "packagesPath": "/home/vscode/.nuget/packages/",
-        "outputPath": "/workspaces/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Application/obj/",
+        "projectPath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Application/OnlineLearningPlatform.CourseManagement.Application.csproj",
+        "packagesPath": "/Users/anastasiiaprytyko/.nuget/packages/",
+        "outputPath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Application/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/vscode/.nuget/NuGet/NuGet.Config"
+          "/Users/anastasiiaprytyko/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
@@ -27,8 +27,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "/workspaces/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Domain/OnlineLearningPlatform.CourseManagement.Domain.csproj": {
-                "projectPath": "/workspaces/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Domain/OnlineLearningPlatform.CourseManagement.Domain.csproj"
+              "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Domain/OnlineLearningPlatform.CourseManagement.Domain.csproj": {
+                "projectPath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Domain/OnlineLearningPlatform.CourseManagement.Domain.csproj"
               }
             }
           }
@@ -65,7 +65,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.403/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.401/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -343,17 +343,17 @@
         }
       }
     },
-    "/workspaces/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Domain/OnlineLearningPlatform.CourseManagement.Domain.csproj": {
+    "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Domain/OnlineLearningPlatform.CourseManagement.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/workspaces/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Domain/OnlineLearningPlatform.CourseManagement.Domain.csproj",
+        "projectUniqueName": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Domain/OnlineLearningPlatform.CourseManagement.Domain.csproj",
         "projectName": "OnlineLearningPlatform.CourseManagement.Domain",
-        "projectPath": "/workspaces/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Domain/OnlineLearningPlatform.CourseManagement.Domain.csproj",
-        "packagesPath": "/home/vscode/.nuget/packages/",
-        "outputPath": "/workspaces/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Domain/obj/",
+        "projectPath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Domain/OnlineLearningPlatform.CourseManagement.Domain.csproj",
+        "packagesPath": "/Users/anastasiiaprytyko/.nuget/packages/",
+        "outputPath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Domain/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/vscode/.nuget/NuGet/NuGet.Config"
+          "/Users/anastasiiaprytyko/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
@@ -400,7 +400,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.403/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.401/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -678,17 +678,17 @@
         }
       }
     },
-    "/workspaces/online_learning_platform/tests/CourseManagement/OnlineLearningPlatform.CourseManagement.Application.Tests/OnlineLearningPlatform.CourseManagement.Application.Tests.csproj": {
+    "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/tests/CourseManagement/OnlineLearningPlatform.CourseManagement.Application.Tests/OnlineLearningPlatform.CourseManagement.Application.Tests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/workspaces/online_learning_platform/tests/CourseManagement/OnlineLearningPlatform.CourseManagement.Application.Tests/OnlineLearningPlatform.CourseManagement.Application.Tests.csproj",
+        "projectUniqueName": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/tests/CourseManagement/OnlineLearningPlatform.CourseManagement.Application.Tests/OnlineLearningPlatform.CourseManagement.Application.Tests.csproj",
         "projectName": "OnlineLearningPlatform.CourseManagement.Application.Tests",
-        "projectPath": "/workspaces/online_learning_platform/tests/CourseManagement/OnlineLearningPlatform.CourseManagement.Application.Tests/OnlineLearningPlatform.CourseManagement.Application.Tests.csproj",
-        "packagesPath": "/home/vscode/.nuget/packages/",
-        "outputPath": "/workspaces/online_learning_platform/tests/CourseManagement/OnlineLearningPlatform.CourseManagement.Application.Tests/obj/",
+        "projectPath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/tests/CourseManagement/OnlineLearningPlatform.CourseManagement.Application.Tests/OnlineLearningPlatform.CourseManagement.Application.Tests.csproj",
+        "packagesPath": "/Users/anastasiiaprytyko/.nuget/packages/",
+        "outputPath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/tests/CourseManagement/OnlineLearningPlatform.CourseManagement.Application.Tests/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/vscode/.nuget/NuGet/NuGet.Config"
+          "/Users/anastasiiaprytyko/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
@@ -701,11 +701,11 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "/workspaces/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Application/OnlineLearningPlatform.CourseManagement.Application.csproj": {
-                "projectPath": "/workspaces/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Application/OnlineLearningPlatform.CourseManagement.Application.csproj"
+              "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Application/OnlineLearningPlatform.CourseManagement.Application.csproj": {
+                "projectPath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Application/OnlineLearningPlatform.CourseManagement.Application.csproj"
               },
-              "/workspaces/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Domain/OnlineLearningPlatform.CourseManagement.Domain.csproj": {
-                "projectPath": "/workspaces/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Domain/OnlineLearningPlatform.CourseManagement.Domain.csproj"
+              "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Domain/OnlineLearningPlatform.CourseManagement.Domain.csproj": {
+                "projectPath": "/Users/anastasiiaprytyko/online platform/online_learning_platform/online_learning_platform/src/Services/CourseManagement/OnlineLearningPlatform.CourseManagement.Domain/OnlineLearningPlatform.CourseManagement.Domain.csproj"
               }
             }
           }
@@ -764,7 +764,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.403/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.401/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

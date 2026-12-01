@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OnlineLearningPlatform.StudentAccount.Application.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e8829565e902b168ddf3bcdf40bed5bd7a259373")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+23a59ec377e05987f72defec1babaa1ee458f5dd")]
 [assembly: System.Reflection.AssemblyProductAttribute("OnlineLearningPlatform.StudentAccount.Application.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OnlineLearningPlatform.StudentAccount.Application.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
