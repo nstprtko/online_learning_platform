@@ -4,10 +4,10 @@ info:
   title: Online Learning Platform Enrollment Microservice API
   version: 1.0.0
   description: >-
-    Public contract (Open Host Service / Published Language) for the Enrollment
-    bounded context. It exposes enrollment operations to the Course Catalog,
-    Course Management, and Student Account contexts through the Context Map
-    while keeping each context and database independent.
+    Target public contract for the Enrollment bounded context. It publishes
+    enrollment creation, cancellation, course-access, and read operations while
+    keeping each context and database independent. The current controllers do
+    not yet implement every path or response in this contract.
   contact:
     name: Enrollment Microservice Team
 
@@ -19,7 +19,7 @@ servers:
 
 tags:
   - name: Enrollments
-    description: Enrollment creation, cancellation, and course-access checks
+    description: Enrollment creation, cancellation, course-access, and queries
 
 paths:
   /api/v1/enrollments:
@@ -28,7 +28,7 @@ paths:
         - Enrollments
       operationId: createEnrollment
       summary: Creates an active enrollment for a student in a course
-      description: Creates the Enrollment aggregate after validating the student and course identifiers.
+      description: Creates the Enrollment aggregate after validating student and course identifiers.
       parameters:
         - $ref: '#/components/parameters/IdempotencyKeyHeader'
       requestBody:
@@ -46,36 +46,117 @@ paths:
                   source: "web"
       responses:
         '201':
-          description: Enrollment was created successfully
+          description: Enrollment created or original response replayed
+          headers:
+            Location:
+              $ref: '#/components/headers/Location'
+            Idempotent-Replayed:
+              $ref: '#/components/headers/IdempotentReplayed'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/EnrollmentDto'
-        '400': &problemResponse
-          description: Contract input validation error
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '404': *problemResponse
-        '409': *problemResponse
-        '422': *problemResponse
-        '503': *problemResponse
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+        '502':
+          $ref: '#/components/responses/BadGateway'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
 
-  /api/v1/enrollments/{enrollmentId}/cancel:
+    get:
+      tags:
+        - Enrollments
+      operationId: listEnrollments
+      summary: Lists enrollments using cursor pagination
+      parameters:
+        - $ref: '#/components/parameters/StudentIdFilter'
+        - $ref: '#/components/parameters/CourseIdFilter'
+        - $ref: '#/components/parameters/EnrollmentStatusFilter'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/AfterCursor'
+        - $ref: '#/components/parameters/EnrollmentSort'
+      responses:
+        '200':
+          description: Page of enrollments
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EnrollmentPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /api/v1/enrollments/{enrollmentId}:
+    parameters:
+      - $ref: '#/components/parameters/EnrollmentId'
+    get:
+      tags:
+        - Enrollments
+      operationId: getEnrollment
+      summary: Gets an enrollment by identifier
+      responses:
+        '200':
+          description: Enrollment details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EnrollmentDto'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /api/v1/students/{studentId}/enrollments:
+    parameters:
+      - name: studentId
+        in: path
+        required: true
+        description: Student identifier used to filter Enrollment-owned records
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags:
+        - Enrollments
+      operationId: listStudentEnrollments
+      summary: Lists a student's enrollments using cursor pagination
+      parameters:
+        - $ref: '#/components/parameters/CourseIdFilter'
+        - $ref: '#/components/parameters/EnrollmentStatusFilter'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/AfterCursor'
+        - $ref: '#/components/parameters/EnrollmentSort'
+      responses:
+        '200':
+          description: Page of the student's enrollments (empty when none exist)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EnrollmentPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /api/v1/enrollments/{enrollmentId}/cancellations:
+    parameters:
+      - $ref: '#/components/parameters/EnrollmentId'
     post:
       tags:
         - Enrollments
       operationId: cancelEnrollment
-      summary: Cancels an active enrollment
+      summary: Creates a cancellation for an active enrollment
+      description: Transitions the Enrollment from Active to Cancelled.
       parameters:
-        - name: enrollmentId
-          in: path
-          required: true
-          description: Unique identifier of the Enrollment aggregate
-          schema:
-            type: string
-            format: uuid
         - $ref: '#/components/parameters/IdempotencyKeyHeader'
       requestBody:
         required: true
@@ -85,21 +166,27 @@ paths:
               $ref: '#/components/schemas/CancelEnrollmentRequest'
             examples:
               studentCancellation:
-                summary: Student cancels an enrollment
+                summary: Student cancellation
                 value:
                   reason: "No longer available"
       responses:
-        '200':
-          description: The enrollment was cancelled
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/EnrollmentDto'
-        '400': *problemResponse
-        '404': *problemResponse
-        '409': *problemResponse
-        '422': *problemResponse
-        '503': *problemResponse
+        '204':
+          description: Enrollment cancelled or original response replayed
+          headers:
+            Idempotent-Replayed:
+              $ref: '#/components/headers/IdempotentReplayed'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+        '502':
+          $ref: '#/components/responses/BadGateway'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
 
   /api/v1/enrollments/access:
     get:
@@ -133,11 +220,10 @@ paths:
                 activeEnrollment:
                   value:
                     hasAccess: true
-        '400': *problemResponse
-        '404': *problemResponse
-        '409': *problemResponse
-        '422': *problemResponse
-        '503': *problemResponse
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
 
 components:
   parameters:
@@ -146,11 +232,128 @@ components:
       in: header
       required: true
       description: >-
-        UUID generated by the consumer for this business operation. Repeating
-        the POST with the same key must not create or cancel the same enrollment twice.
+        UUID created once for a business intent and reused for every retry.
+        Repeating a POST with the same key and payload must not execute it twice.
       schema:
         type: string
         format: uuid
+    EnrollmentId:
+      name: enrollmentId
+      in: path
+      required: true
+      description: Unique identifier of the Enrollment aggregate
+      schema:
+        type: string
+        format: uuid
+    StudentIdFilter:
+      name: studentId
+      in: query
+      required: false
+      description: Filter by student identifier
+      schema:
+        type: string
+        format: uuid
+    CourseIdFilter:
+      name: courseId
+      in: query
+      required: false
+      description: Filter by course identifier
+      schema:
+        type: string
+        format: uuid
+    EnrollmentStatusFilter:
+      name: status
+      in: query
+      required: false
+      description: Filter by current Enrollment state
+      schema:
+        $ref: '#/components/schemas/EnrollmentStatus'
+    PageSize:
+      name: pageSize
+      in: query
+      required: false
+      description: Requested page size; values above maxPageSize (100) are rejected
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    AfterCursor:
+      name: after
+      in: query
+      required: false
+      description: Return rows after this enrollmentId cursor
+      schema:
+        type: string
+        format: uuid
+    EnrollmentSort:
+      name: sort
+      in: query
+      required: false
+      description: The only supported stable ordering
+      schema:
+        type: string
+        enum:
+          - enrollmentId
+        default: enrollmentId
+
+  headers:
+    Location:
+      description: URI of the newly created Enrollment
+      schema:
+        type: string
+        format: uri-reference
+    IdempotentReplayed:
+      description: True when the saved response for this key was replayed
+      schema:
+        type: boolean
+        default: false
+    RetryAfter:
+      description: Delay in seconds before retrying an InProgress request
+      schema:
+        type: integer
+        minimum: 1
+
+  responses:
+    BadRequest:
+      description: Invalid request syntax, identifier, or pagination parameter
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    NotFound:
+      description: Enrollment was not found
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    Conflict:
+      description: State conflict or idempotency key currently InProgress
+      headers:
+        Retry-After:
+          $ref: '#/components/headers/RetryAfter'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    UnprocessableContent:
+      description: Domain invariant violation or idempotency payload mismatch
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    BadGateway:
+      description: An upstream ACL response is invalid or cannot be translated safely
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    ServiceUnavailable:
+      description: Enrollment dependency or ACL is temporarily unavailable
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
 
   schemas:
     CreateEnrollmentRequest:
@@ -169,7 +372,9 @@ components:
           format: uuid
           description: Value Object identifier for the course
         source:
-          type: [string, 'null']
+          type:
+            - string
+            - 'null'
           enum:
             - web
             - mobile
@@ -215,8 +420,41 @@ components:
         canAccessCourse:
           type: boolean
         cancellationReason:
-          type: [string, 'null']
+          type:
+            - string
+            - 'null'
           maxLength: 250
+
+    EnrollmentStatus:
+      type: string
+      enum:
+        - Active
+        - Cancelled
+
+    EnrollmentPage:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+        - pageSize
+        - hasNextPage
+        - nextCursor
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/EnrollmentDto'
+        pageSize:
+          type: integer
+          minimum: 0
+          maximum: 100
+        hasNextPage:
+          type: boolean
+        nextCursor:
+          type:
+            - string
+            - 'null'
+          format: uuid
 
     CourseAccessDto:
       type: object
@@ -227,34 +465,45 @@ components:
         hasAccess:
           type: boolean
 
-    EnrollmentStatus:
-      type: string
-      enum:
-        - Active
-        - Cancelled
-
     ProblemDetails:
       type: object
-      description: RFC 9457 ProblemDetails error envelope
+      additionalProperties: false
+      description: RFC 9457 Problem Details with required service extensions
       required:
         - type
         - title
         - status
+        - detail
+        - instance
+        - errorCode
+        - traceId
       properties:
         type:
           type: string
           format: uri
           examples:
-            - "https://onlinelab.local/errors/enrollment.validation_failed"
+            - "https://onlinelab.local/errors/enrollment.not_found"
         title:
           type: string
         status:
           type: integer
-          format: int32
+          minimum: 400
+          maximum: 599
         detail:
           type: string
         instance:
           type: string
+          format: uri-reference
         errorCode:
           type: string
-          description: Stable code from the domain exception or contract validation layer
+          description: Stable machine-readable error code
+        traceId:
+          type: string
+          description: Distributed trace correlation identifier
+        errors:
+          type: object
+          description: Optional validation messages keyed by request field
+          additionalProperties:
+            type: array
+            items:
+              type: string
