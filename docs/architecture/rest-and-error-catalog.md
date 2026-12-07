@@ -79,64 +79,39 @@ Consider GraphQL for a client-facing screen that needs to compose and select
 fields from several independently owned contexts; it should not make Enrollment
 own another context's data or bypass its APIs.
 
-## Idempotency for enrollment creation
+## Idempotency for Enrollment writes
 
-`POST /api/v1/enrollments` is the critical operation. The client sends an
-`Idempotency-Key` UUID created once for the business intent. The service hashes
-the canonical request representation with SHA-256 and scopes the unique key to
-the operation/route. Matching completed retries return the exact saved status,
-body, and replayable headers, plus `Idempotent-Replayed: true`.
+Both Enrollment write operations use the same idempotency mechanism:
+`POST /api/v1/enrollments` and
+`POST /api/v1/enrollments/{enrollmentId}/cancellations`. The client creates an
+`Idempotency-Key` UUID once per business intent, before any retry loop. The
+service hashes the canonical request body with SHA-256 and scopes uniqueness to
+the operation/route plus key. Thus a key used for creation does not collide
+with a key used for cancellation. A cancellation replay returns the original
+`204` response; a new key against an already Cancelled Enrollment remains a
+state conflict, not a successful duplicate cancellation.
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Client
-    participant API as Enrollment API
-    participant DB as Enrollment database
-    participant Domain as EnrollStudent
+![Enrollment idempotency sequence diagram](./enrollment-idempotency-sequence.svg)
 
-    Client->>API: POST /api/v1/enrollments + Idempotency-Key
-    API->>API: Canonicalize request; calculate SHA-256 request hash
-    API->>DB: Look up (operation, key)
-    alt New key
-        API->>DB: Insert InProgress claim (unique key); commit claim
-        Note over DB: Committed claim is visible to concurrent requests
-        API->>Domain: Execute EnrollStudent
-        Domain-->>API: New active Enrollment
-        API->>DB: Begin transaction
-        API->>DB: Save Enrollment + Completed status + exact response
-        API->>DB: Commit transaction atomically
-        API-->>Client: 201 Created + Location + response body
-    else Existing key
-        DB-->>API: Existing request hash and state
-        alt Different payload hash (regardless of state)
-            API-->>Client: 422 + idempotency.payload_mismatch
-        else Matching payload hash
-            alt State is Completed
-                API-->>Client: Replay exact status/body/headers + Idempotent-Replayed: true
-            else State is InProgress
-                API-->>Client: 409 Conflict + Retry-After
-            end
-        end
-    end
-```
+The claim insert commits in a short transaction before running the command, so
+the unique constraint arbitrates concurrent requests and makes the winner's
+`InProgress` row visible. The loser reads that row: a different request hash
+gets `422`; a matching request while work is active gets `409` and
+`Retry-After`; a matching completed request replays the saved response without
+calling the domain logic again. If the first response is lost, the client's
+next bounded attempt follows the Completed-retry path.
 
-The idempotency claim is inserted in a short committed transaction before
-running the command. The unique constraint serializes competing claims: a
-concurrent request that loses the insert race reads the winner's record and
-returns the appropriate InProgress conflict or completed replay. The aggregate
-write and transition to `Completed`, including the response snapshot, are then
-committed together in one local database transaction. A failure before that
-commit must not leave a partially created Enrollment or a success-shaped
-Completed record. An `InProgress` claim has a processing lease and owner token.
-After lease expiry, a recovery attempt may atomically take ownership; the final
-transaction must verify that token before committing. A stale worker whose
-token was replaced must roll back. Because this enrollment operation has no
-external side effect before the final local transaction, that guarded recovery
-is safe. Deterministic RFC 9457 client errors discovered after the claim are
-also saved as a `Completed` response without an aggregate mutation, so a retry
-of the same intent does not rerun the domain command. No external gateway side
-effect is part of the local aggregate transaction.
+The aggregate write and transition to `Completed`, including the response
+snapshot, must commit together in one local database transaction. A failure
+before that commit must not leave a partially created Enrollment or a
+success-shaped Completed record. An `InProgress` claim has a processing lease
+and owner token. After lease expiry, recovery may atomically take ownership;
+the final transaction must verify that token before committing, and a stale
+worker must roll back. This guarded recovery is safe because Enrollment
+creation has no external side effect before the final local transaction.
+Deterministic RFC 9457 client errors discovered after the claim are also saved
+as `Completed` responses without an aggregate mutation, so a retry of the same
+intent does not rerun the domain command.
 
 ### `IdempotentRequests` table design
 
@@ -153,7 +128,7 @@ aggregate; it is not a shared cross-service table.
 | `LeaseExpiresAtUtc` | `timestamp with time zone`, nullable | When another worker may attempt guarded recovery |
 | `ResponseStatusCode` | `smallint`, nullable | Original completed HTTP status |
 | `ResponseBody` | `text`, nullable | Exact serialized response body |
-| `ResponseHeaders` | `json`, nullable | Replayable response headers, including `Location` |
+| `ResponseHeaders` | `json`, nullable | Allowlisted replayable headers, such as `Location`; exclude hop-by-hop and request-specific headers |
 | `CreatedAtUtc` | `timestamp with time zone` | Claim creation timestamp |
 | `UpdatedAtUtc` | `timestamp with time zone` | Last state update |
 | `ExpiresAtUtc` | `timestamp with time zone` | Default TTL boundary: `CreatedAtUtc + 24 hours` |
