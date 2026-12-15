@@ -13,6 +13,7 @@
   <ItemGroup>
     <ProjectReference Include="..\OnlineLearningPlatform.Enrollment.Application\OnlineLearningPlatform.Enrollment.Application.csproj" />
     <ProjectReference Include="..\OnlineLearningPlatform.Enrollment.Domain\OnlineLearningPlatform.Enrollment.Domain.csproj" />
+    <ProjectReference Include="..\OnlineLearningPlatform.Enrollment.Infrastructure\OnlineLearningPlatform.Enrollment.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

@@ -14,14 +14,16 @@ public sealed class CancelEnrollmentService
 
     public async Task ExecuteAsync(
         Guid enrollmentId,
+        string reason,
         CancellationToken cancellationToken = default)
     {
-        var enrollment = await _repository.GetByIdAsync(enrollmentId, cancellationToken);
+        var enrollment = await _repository.GetTrackedByIdAsync(
+            enrollmentId, cancellationToken);
 
         if (enrollment is null)
             throw new EnrollmentNotFoundException(enrollmentId);
 
-        enrollment.Cancel();
+        enrollment.Cancel(reason);
         await _repository.UpdateAsync(enrollment, cancellationToken);
     }
 }

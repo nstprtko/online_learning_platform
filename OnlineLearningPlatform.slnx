@@ -15,6 +15,7 @@
   <Folder Name="/src/Services/Enrollment/">
     <Project Path="src/Services/Enrollment/OnlineLearningPlatform.Enrollment.Application/OnlineLearningPlatform.Enrollment.Application.csproj" />
     <Project Path="src/Services/Enrollment/OnlineLearningPlatform.Enrollment.Domain/OnlineLearningPlatform.Enrollment.Domain.csproj" />
+    <Project Path="src/Services/Enrollment/OnlineLearningPlatform.Enrollment.Infrastructure/OnlineLearningPlatform.Enrollment.Infrastructure.csproj" />
     <Project Path="src/Services/Enrollment/OnlineLearningPlatform.Enrollment.Presentation/OnlineLearningPlatform.Enrollment.Presentation.csproj" />
   </Folder>
   <Folder Name="/src/Services/StudentAccount/">
@@ -22,7 +23,9 @@
     <Project Path="src/Services/StudentAccount/OnlineLearningPlatform.StudentAccount.Domain/OnlineLearningPlatform.StudentAccount.Domain.csproj" />
     <Project Path="src/Services/StudentAccount/OnlineLearningPlatform.StudentAccount.Presentation/OnlineLearningPlatform.StudentAccount.Presentation.csproj" />
   </Folder>
-  <Folder Name="/tests/" />
+  <Folder Name="/tests/">
+    <Project Path="tests/Architecture/OnlineLearningPlatform.Architecture.Tests/OnlineLearningPlatform.Architecture.Tests.csproj" />
+  </Folder>
   <Folder Name="/tests/CourseCatalog/">
     <Project Path="tests/CourseCatalog/OnlineLearningPlatform.CourseCatalog.Application.Tests/OnlineLearningPlatform.CourseCatalog.Application.Tests.csproj" />
     <Project Path="tests/CourseCatalog/OnlineLearningPlatform.CourseCatalog.Domain.Tests/OnlineLearningPlatform.CourseCatalog.Domain.Tests.csproj" />
@@ -34,6 +37,8 @@
   <Folder Name="/tests/Enrollment/">
     <Project Path="tests/Enrollment/OnlineLearningPlatform.Enrollment.Application.Tests/OnlineLearningPlatform.Enrollment.Application.Tests.csproj" />
     <Project Path="tests/Enrollment/OnlineLearningPlatform.Enrollment.Domain.Tests/OnlineLearningPlatform.Enrollment.Domain.Tests.csproj" />
+    <Project Path="tests/Enrollment/OnlineLearningPlatform.Enrollment.Contract.Tests/OnlineLearningPlatform.Enrollment.Contract.Tests.csproj" />
+    <Project Path="tests/Enrollment/OnlineLearningPlatform.Enrollment.Infrastructure.Tests/OnlineLearningPlatform.Enrollment.Infrastructure.Tests.csproj" />
   </Folder>
   <Folder Name="/tests/StudentAccount/">
     <Project Path="tests/StudentAccount/OnlineLearningPlatform.StudentAccount.Application.Tests/OnlineLearningPlatform.StudentAccount.Application.Tests.csproj" />

@@ -37,3 +37,11 @@ public interface IEnrollmentPaymentGateway
 ```
 
 ![Payment Gateway ACL Mermaid diagram](<./mermaid diagram acl.png>)
+
+## Enrollment implementation boundary
+
+The Enrollment Application owns `IEnrollmentPaymentGateway` and exposes only
+application-owned payment types. Provider DTOs, translation, and the facade
+belong to Enrollment Infrastructure. The implementation translates the
+mappings shown in the Stage 3 diagram; it makes no provider network calls
+because endpoint, wire format, and authentication are not specified.

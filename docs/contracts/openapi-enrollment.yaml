@@ -4,10 +4,9 @@ info:
   title: Online Learning Platform Enrollment Microservice API
   version: 1.0.0
   description: >-
-    Target public contract for the Enrollment bounded context. It publishes
-    enrollment creation, cancellation, course-access, and read operations while
-    keeping each context and database independent. The current controllers do
-    not yet implement every path or response in this contract.
+    Public contract for the Enrollment bounded context. It publishes enrollment
+    creation, cancellation, course-access, and read operations while keeping
+    each context and database independent.
   contact:
     name: Enrollment Microservice Team
 

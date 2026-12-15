@@ -15,9 +15,10 @@ public sealed class EnrollStudentService
     public async Task<EnrollmentEntity> ExecuteAsync(
         Guid studentId,
         Guid courseId,
+        string? source = null,
         CancellationToken cancellationToken = default)
     {
-        var enrollment = new EnrollmentEntity(studentId, courseId);
+        var enrollment = new EnrollmentEntity(studentId, courseId, source);
         await _repository.AddAsync(enrollment, cancellationToken);
         return enrollment;
     }

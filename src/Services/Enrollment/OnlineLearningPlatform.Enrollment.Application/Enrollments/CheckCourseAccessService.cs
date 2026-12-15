@@ -4,11 +4,11 @@ namespace OnlineLearningPlatform.Enrollment.Application.Enrollments;
 
 public sealed class CheckCourseAccessService
 {
-    private readonly IEnrollmentRepository _repository;
+    private readonly IEnrollmentQueries _queries;
 
-    public CheckCourseAccessService(IEnrollmentRepository repository)
+    public CheckCourseAccessService(IEnrollmentQueries queries)
     {
-        _repository = repository;
+        _queries = queries;
     }
 
     public async Task<bool> ExecuteAsync(
@@ -16,9 +16,7 @@ public sealed class CheckCourseAccessService
         Guid courseId,
         CancellationToken cancellationToken = default)
     {
-        var enrollments = await _repository.GetByStudentIdAsync(
-            studentId, cancellationToken);
-
-        return enrollments.Any(e => e.CourseId == courseId && e.CanAccessCourse());
+        return await _queries.HasAccessAsync(
+            studentId, courseId, cancellationToken);
     }
 }
