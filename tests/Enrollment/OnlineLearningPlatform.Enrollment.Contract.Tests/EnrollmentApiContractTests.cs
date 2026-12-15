@@ -12,6 +12,20 @@ namespace OnlineLearningPlatform.Enrollment.Contract.Tests;
 public sealed class EnrollmentApiContractTests
 {
     [Fact]
+    public async Task ScalarUi_IsAvailableInDevelopment()
+    {
+        await using var factory = new EnrollmentApiFactory();
+        using var client = factory.CreateClient();
+
+        using var response = await client.GetAsync("/scalar/v1");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(
+            "text/html",
+            response.Content.Headers.ContentType!.MediaType);
+    }
+
+    [Fact]
     public void ContractDocument_DeclaresTheImplementedRoutesAndConstraints()
     {
         var root = FindRepositoryRoot();
@@ -342,6 +356,7 @@ public sealed class EnrollmentApiContractTests
         using var cancelled = await SendCancelAsync(
             client, enrollmentId, cancellationKey);
         Assert.Equal(HttpStatusCode.NoContent, cancelled.StatusCode);
+        Assert.Null(cancelled.Content.Headers.ContentType);
         using var cancellationReplay = await SendCancelAsync(
             client, enrollmentId, cancellationKey);
         Assert.Equal(HttpStatusCode.NoContent, cancellationReplay.StatusCode);

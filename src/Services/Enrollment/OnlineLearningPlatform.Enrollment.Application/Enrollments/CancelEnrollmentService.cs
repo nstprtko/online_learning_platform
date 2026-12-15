@@ -1,29 +1,23 @@
+using OnlineLearningPlatform.Enrollment.Application.Commands;
+using OnlineLearningPlatform.Enrollment.Application.Handlers.Commands;
 using OnlineLearningPlatform.Enrollment.Application.Interfaces;
-using OnlineLearningPlatform.Enrollment.Domain.Exceptions;
 
 namespace OnlineLearningPlatform.Enrollment.Application.Enrollments;
 
 public sealed class CancelEnrollmentService
 {
-    private readonly IEnrollmentRepository _repository;
+    private readonly CancelEnrollmentCommandHandler _handler;
 
     public CancelEnrollmentService(IEnrollmentRepository repository)
     {
-        _repository = repository;
+        _handler = new CancelEnrollmentCommandHandler(repository);
     }
 
-    public async Task ExecuteAsync(
+    public Task ExecuteAsync(
         Guid enrollmentId,
         string reason,
-        CancellationToken cancellationToken = default)
-    {
-        var enrollment = await _repository.GetTrackedByIdAsync(
-            enrollmentId, cancellationToken);
-
-        if (enrollment is null)
-            throw new EnrollmentNotFoundException(enrollmentId);
-
-        enrollment.Cancel(reason);
-        await _repository.UpdateAsync(enrollment, cancellationToken);
-    }
+        CancellationToken cancellationToken = default) =>
+        _handler.HandleAsync(
+            new CancelEnrollmentCommand(enrollmentId, reason),
+            cancellationToken);
 }

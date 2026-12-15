@@ -39,6 +39,7 @@
     <Project Path="tests/Enrollment/OnlineLearningPlatform.Enrollment.Domain.Tests/OnlineLearningPlatform.Enrollment.Domain.Tests.csproj" />
     <Project Path="tests/Enrollment/OnlineLearningPlatform.Enrollment.Contract.Tests/OnlineLearningPlatform.Enrollment.Contract.Tests.csproj" />
     <Project Path="tests/Enrollment/OnlineLearningPlatform.Enrollment.Infrastructure.Tests/OnlineLearningPlatform.Enrollment.Infrastructure.Tests.csproj" />
+    <Project Path="tests/Enrollment/OnlineLearningPlatform.Enrollment.Integration.Tests/OnlineLearningPlatform.Enrollment.Integration.Tests.csproj" />
   </Folder>
   <Folder Name="/tests/StudentAccount/">
     <Project Path="tests/StudentAccount/OnlineLearningPlatform.StudentAccount.Application.Tests/OnlineLearningPlatform.StudentAccount.Application.Tests.csproj" />

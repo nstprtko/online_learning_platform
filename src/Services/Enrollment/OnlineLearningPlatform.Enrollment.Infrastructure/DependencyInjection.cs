@@ -58,6 +58,21 @@ public static class DependencyInjection
                 providerServices.GetRequiredService<SqlEnrollmentRepository>());
         services.AddScoped<IIdempotencyExecutor, SqlIdempotencyExecutor>();
 
+        var redisConnectionString =
+            configuration.GetConnectionString("Redis");
+        if (string.IsNullOrWhiteSpace(redisConnectionString))
+        {
+            services.AddDistributedMemoryCache();
+        }
+        else
+        {
+            services.AddStackExchangeRedisCache(options =>
+            {
+                options.Configuration = redisConnectionString;
+                options.InstanceName = "online-learning-platform:enrollment:";
+            });
+        }
+
         return services;
     }
 
@@ -68,6 +83,13 @@ public static class DependencyInjection
         await using var scope = serviceProvider.CreateAsyncScope();
         var dbContext = scope.ServiceProvider
             .GetRequiredService<EnrollmentDbContext>();
-        await dbContext.Database.EnsureCreatedAsync(cancellationToken);
+        if (dbContext.Database.IsRelational())
+        {
+            await dbContext.Database.MigrateAsync(cancellationToken);
+        }
+        else
+        {
+            await dbContext.Database.EnsureCreatedAsync(cancellationToken);
+        }
     }
 }

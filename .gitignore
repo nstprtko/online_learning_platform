@@ -10,3 +10,8 @@
 
 # macOS
 **/.DS_Store
+
+# Local container configuration
+/.env
+/.env.*
+!/.env.example

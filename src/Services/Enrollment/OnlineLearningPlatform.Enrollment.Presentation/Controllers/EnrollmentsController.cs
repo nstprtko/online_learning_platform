@@ -314,6 +314,9 @@ public sealed class EnrollmentsController : ControllerBase
         foreach (var header in result.Response.Headers)
             Response.Headers[header.Key] = header.Value;
 
+        if (result.Response.Body is null)
+            return StatusCode(result.Response.StatusCode);
+
         return new ContentResult
         {
             StatusCode = result.Response.StatusCode,

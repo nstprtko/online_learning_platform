@@ -1,0 +1,12 @@
+.git
+.vs
+**/bin
+**/obj
+**/.DS_Store
+.env
+.env.*
+!.env.example
+tests
+docs
+.devcontainer
+EShopService

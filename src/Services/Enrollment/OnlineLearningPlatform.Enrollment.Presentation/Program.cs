@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using OnlineLearningPlatform.Enrollment.Application.Enrollments;
 using OnlineLearningPlatform.Enrollment.Infrastructure;
 using OnlineLearningPlatform.Enrollment.Presentation.ErrorHandling;
+using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -35,7 +36,10 @@ var app = builder.Build();
 await app.Services.InitializeEnrollmentDatabaseAsync();
 
 if (app.Environment.IsDevelopment())
+{
     app.MapOpenApi();
+    app.MapScalarApiReference();
+}
 
 app.UseExceptionHandler();
 app.UseHttpsRedirection();
