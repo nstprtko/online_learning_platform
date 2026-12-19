@@ -2,6 +2,9 @@
 services:
   dev:
     image: mcr.microsoft.com/dotnet/sdk:10.0
+
+    volumes:
+      - ..:/workspaces:cached
     volumes:
       - ..:/workspaces:cached
     command: sleep infinity

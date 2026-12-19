@@ -3,7 +3,7 @@
   "name": "dotnet-10-dev-with-infra",
   "dockerComposeFile": "docker-compose.yml",
   "service": "dev",
-  "workspaceFolder": "/workspaces/online_learning_platform",
+  "workspaceFolder": "/workspaces",
   "runServices": [
     "kafka",
     "minio"
@@ -14,9 +14,7 @@
       "installZsh": "false",
       "username": "vscode"
     },
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {
-      "version": "latest"
-    }
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
   },
   "forwardPorts": [
     9094,
@@ -59,4 +57,6 @@
   },
   "remoteUser": "vscode",
   "postCreateCommand": "dotnet --info"
+
+  
 }
