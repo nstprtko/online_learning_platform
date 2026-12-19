@@ -69,6 +69,7 @@ public sealed class EnrollmentIntegrationFactory :
                 new Dictionary<string, string?>
                 {
                     ["Persistence:Provider"] = "SqlServer",
+                    ["Kafka:Enabled"] = "false",
                     ["ConnectionStrings:DefaultConnection"] = SqlConnectionString,
                     ["ConnectionStrings:Redis"] = redisConnectionString
                 });

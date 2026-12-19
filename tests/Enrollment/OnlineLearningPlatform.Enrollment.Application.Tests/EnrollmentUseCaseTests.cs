@@ -1,5 +1,6 @@
 using OnlineLearningPlatform.Enrollment.Application.Contracts;
 using OnlineLearningPlatform.Enrollment.Application.Enrollments;
+using OnlineLearningPlatform.Enrollment.Application.Events;
 using OnlineLearningPlatform.Enrollment.Application.Interfaces;
 using OnlineLearningPlatform.Enrollment.Application.Queries;
 using OnlineLearningPlatform.Enrollment.Domain.Exceptions;
@@ -14,7 +15,7 @@ public sealed class EnrollmentUseCaseTests
     public async Task Create_UsesDomainAggregateAndPersistsIt()
     {
         var repository = new EnrollmentStore();
-        var service = new EnrollStudentService(repository);
+        var service = new EnrollStudentService(repository, repository);
         var studentId = Guid.NewGuid();
         var courseId = Guid.NewGuid();
         using var cancellation = new CancellationTokenSource();
@@ -31,13 +32,14 @@ public sealed class EnrollmentUseCaseTests
         Assert.True(result.IsActive);
         Assert.Same(result, repository.Find(result.Id));
         Assert.Equal(cancellation.Token, repository.LastWriteToken);
+        Assert.Equal(["EnrollmentCreated"], repository.EventTypes);
     }
 
     [Fact]
     public async Task Create_PropagatesDomainInvariantExceptionWithoutPersisting()
     {
         var repository = new EnrollmentStore();
-        var service = new EnrollStudentService(repository);
+        var service = new EnrollStudentService(repository, repository);
 
         var exception = await Assert.ThrowsAsync<EnrollmentInvariantViolationException>(
             () => service.ExecuteAsync(Guid.Empty, Guid.NewGuid()));
@@ -46,6 +48,7 @@ public sealed class EnrollmentUseCaseTests
             EnrollmentInvariantViolationException.ErrorCode,
             exception.Code);
         Assert.Empty(repository.Enrollments);
+        Assert.Empty(repository.EventTypes);
     }
 
     [Fact]
@@ -53,7 +56,7 @@ public sealed class EnrollmentUseCaseTests
     {
         var enrollment = new EnrollmentAggregate(Guid.NewGuid(), Guid.NewGuid());
         var repository = new EnrollmentStore(enrollment);
-        var service = new CancelEnrollmentService(repository);
+        var service = new CancelEnrollmentService(repository, repository);
 
         await service.ExecuteAsync(enrollment.Id, "No longer available");
 
@@ -68,17 +71,22 @@ public sealed class EnrollmentUseCaseTests
         Assert.Equal(EnrollmentStateConflictException.ErrorCode, exception.Code);
         Assert.False(enrollment.IsActive);
         Assert.Equal(priorReason, enrollment.CancellationReason);
+        Assert.Equal(
+            ["EnrollmentCancelled", "EnrollmentCancellationRejected"],
+            repository.EventTypes);
     }
 
     [Fact]
     public async Task Cancel_MissingEnrollmentThrowsDomainNotFoundException()
     {
-        var service = new CancelEnrollmentService(new EnrollmentStore());
+        var repository = new EnrollmentStore();
+        var service = new CancelEnrollmentService(repository, repository);
 
         var exception = await Assert.ThrowsAsync<EnrollmentNotFoundException>(
             () => service.ExecuteAsync(Guid.NewGuid(), "Not needed"));
 
         Assert.Equal(EnrollmentNotFoundException.ErrorCode, exception.Code);
+        Assert.Empty(repository.EventTypes);
     }
 
     [Fact]
@@ -114,7 +122,10 @@ public sealed class EnrollmentUseCaseTests
         Assert.Equal(cancellation.Token, repository.LastQueryToken);
     }
 
-    private sealed class EnrollmentStore : IEnrollmentRepository, IEnrollmentQueries
+    private sealed class EnrollmentStore :
+        IEnrollmentRepository,
+        IEnrollmentQueries,
+        IEnrollmentEventOutbox
     {
         private readonly Dictionary<Guid, EnrollmentAggregate> _enrollments = [];
 
@@ -127,6 +138,7 @@ public sealed class EnrollmentUseCaseTests
         public IReadOnlyCollection<EnrollmentAggregate> Enrollments =>
             _enrollments.Values;
 
+        public List<string> EventTypes { get; } = [];
         public CancellationToken LastWriteToken { get; private set; }
         public CancellationToken LastQueryToken { get; private set; }
         public EnrollmentQuery? LastListQuery { get; private set; }
@@ -200,6 +212,32 @@ public sealed class EnrollmentUseCaseTests
                 enrollment.StudentId == studentId &&
                 enrollment.CourseId == courseId &&
                 enrollment.CanAccessCourse()));
+        }
+
+        public Task RecordEnrollmentCreatedAsync(
+            EnrollmentAggregate enrollment,
+            CancellationToken cancellationToken = default)
+        {
+            EventTypes.Add("EnrollmentCreated");
+            return Task.CompletedTask;
+        }
+
+        public Task RecordEnrollmentCancelledAsync(
+            EnrollmentAggregate enrollment,
+            CancellationToken cancellationToken = default)
+        {
+            EventTypes.Add("EnrollmentCancelled");
+            return Task.CompletedTask;
+        }
+
+        public Task RecordCancellationRejectedAsync(
+            EnrollmentAggregate enrollment,
+            string rejectionCode,
+            string attemptedReason,
+            CancellationToken cancellationToken = default)
+        {
+            EventTypes.Add("EnrollmentCancellationRejected");
+            return Task.CompletedTask;
         }
 
         private static EnrollmentDto ToDto(EnrollmentAggregate enrollment) =>

@@ -1,4 +1,5 @@
 using OnlineLearningPlatform.Enrollment.Application.Commands;
+using OnlineLearningPlatform.Enrollment.Application.Events;
 using OnlineLearningPlatform.Enrollment.Application.Handlers.Commands;
 using OnlineLearningPlatform.Enrollment.Application.Interfaces;
 
@@ -8,9 +9,11 @@ public sealed class CancelEnrollmentService
 {
     private readonly CancelEnrollmentCommandHandler _handler;
 
-    public CancelEnrollmentService(IEnrollmentRepository repository)
+    public CancelEnrollmentService(
+        IEnrollmentRepository repository,
+        IEnrollmentEventOutbox eventOutbox)
     {
-        _handler = new CancelEnrollmentCommandHandler(repository);
+        _handler = new CancelEnrollmentCommandHandler(repository, eventOutbox);
     }
 
     public Task ExecuteAsync(

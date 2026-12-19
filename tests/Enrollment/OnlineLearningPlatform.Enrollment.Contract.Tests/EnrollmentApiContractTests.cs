@@ -538,6 +538,7 @@ public sealed class EnrollmentApiContractTests
                 configuration.AddInMemoryCollection(
                     new Dictionary<string, string?>
                     {
+                        ["Kafka:Enabled"] = "false",
                         ["Persistence:DatabaseName"] =
                             Guid.NewGuid().ToString("N")
                     });

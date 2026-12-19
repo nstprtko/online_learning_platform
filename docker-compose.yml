@@ -101,6 +101,7 @@ services:
       ASPNETCORE_URLS: http://+:8080
       Persistence__Provider: SqlServer
       Persistence__DatabaseName: ${ENROLLMENT_DB_NAME:-OnlineLearningPlatformEnrollment}
+      Kafka__Enabled: "true"
       ConnectionStrings__DefaultConnection: "Server=eshop-sqlserver,1433;Database=${ENROLLMENT_DB_NAME:-OnlineLearningPlatformEnrollment};User Id=sa;Password=${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in .env};TrustServerCertificate=True;Encrypt=False"
       ConnectionStrings__Redis: "eshop-redis:6379,password=${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env},abortConnect=false"
       Kafka__BootstrapServers: eshop-kafka:29092

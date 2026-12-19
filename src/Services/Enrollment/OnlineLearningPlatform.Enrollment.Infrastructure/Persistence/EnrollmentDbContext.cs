@@ -15,6 +15,9 @@ internal sealed class EnrollmentDbContext : DbContext
     public DbSet<EnrollmentAggregate> Enrollments =>
         Set<EnrollmentAggregate>();
 
+    internal DbSet<EnrollmentOutboxMessage> OutboxMessages =>
+        Set<EnrollmentOutboxMessage>();
+
     internal DbSet<IdempotencyRequest> IdempotencyRequests =>
         Set<IdempotencyRequest>();
 
@@ -55,6 +58,26 @@ internal sealed class EnrollmentDbContext : DbContext
             entity.Property(request => request.ResponseHeaders)
                 .HasColumnType("nvarchar(max)");
             entity.HasIndex(request => request.ExpiresAtUtc);
+        });
+
+        modelBuilder.Entity<EnrollmentOutboxMessage>(entity =>
+        {
+            entity.ToTable("EnrollmentOutboxMessages");
+            entity.HasKey(message => message.Id);
+            entity.Property(message => message.EventType)
+                .HasMaxLength(100)
+                .IsRequired();
+            entity.Property(message => message.Payload)
+                .HasColumnType("nvarchar(max)")
+                .IsRequired();
+            entity.Property(message => message.PartitionKey).IsRequired();
+            entity.Property(message => message.OccurredOnUtc).IsRequired();
+            entity.Property(message => message.CreatedAtUtc).IsRequired();
+            entity.HasIndex(message => new
+            {
+                message.PublishedAtUtc,
+                message.CreatedAtUtc
+            });
         });
     }
 }

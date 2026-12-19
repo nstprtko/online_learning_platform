@@ -1,9 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using OnlineLearningPlatform.Enrollment.Application.Events;
 using OnlineLearningPlatform.Enrollment.Application.Interfaces;
 using OnlineLearningPlatform.Enrollment.Application.Idempotency;
 using OnlineLearningPlatform.Enrollment.Infrastructure.Idempotency;
+using OnlineLearningPlatform.Enrollment.Infrastructure.Messaging;
 using OnlineLearningPlatform.Enrollment.Infrastructure.Persistence;
 using OnlineLearningPlatform.Enrollment.Infrastructure.Repositories;
 
@@ -56,7 +58,24 @@ public static class DependencyInjection
         services.AddScoped<IEnrollmentQueries>(
             providerServices =>
                 providerServices.GetRequiredService<SqlEnrollmentRepository>());
+        services.AddScoped<IEnrollmentEventOutbox, SqlEnrollmentEventOutbox>();
         services.AddScoped<IIdempotencyExecutor, SqlIdempotencyExecutor>();
+
+        if (bool.TryParse(configuration["Kafka:Enabled"], out var kafkaEnabled) &&
+            kafkaEnabled)
+        {
+            var bootstrapServers = configuration["Kafka:BootstrapServers"];
+            if (string.IsNullOrWhiteSpace(bootstrapServers))
+            {
+                throw new InvalidOperationException(
+                    "Kafka bootstrap servers are required when Kafka is enabled.");
+            }
+
+            services.AddSingleton<IEnrollmentKafkaProducer>(
+                _ => new ConfluentEnrollmentKafkaProducer(bootstrapServers));
+            services.AddScoped<EnrollmentOutboxBatchPublisher>();
+            services.AddHostedService<EnrollmentOutboxPublisher>();
+        }
 
         var redisConnectionString =
             configuration.GetConnectionString("Redis");

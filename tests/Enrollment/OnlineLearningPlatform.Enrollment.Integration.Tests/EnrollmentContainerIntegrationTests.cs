@@ -60,6 +60,15 @@ public sealed class EnrollmentContainerIntegrationTests
             "SELECT COUNT(*) FROM dbo.Enrollments WHERE Id = @enrollmentId";
         command.Parameters.AddWithValue("@enrollmentId", enrollmentId);
         Assert.Equal(1, Convert.ToInt32(await command.ExecuteScalarAsync()));
+
+        command.Parameters.Clear();
+        command.CommandText =
+            """
+            SELECT COUNT(*) FROM dbo.EnrollmentOutboxMessages
+            WHERE EventType = 'EnrollmentCreated' AND PartitionKey = @enrollmentId
+            """;
+        command.Parameters.AddWithValue("@enrollmentId", enrollmentId);
+        Assert.Equal(1, Convert.ToInt32(await command.ExecuteScalarAsync()));
     }
 
     [Fact]
@@ -95,6 +104,69 @@ public sealed class EnrollmentContainerIntegrationTests
             problem.RootElement.GetProperty("errorCode").GetString());
         Assert.False(string.IsNullOrWhiteSpace(
             problem.RootElement.GetProperty("traceId").GetString()));
+
+        await using var connection = new Microsoft.Data.SqlClient.SqlConnection(
+            _factory.SqlConnectionString);
+        await connection.OpenAsync();
+        await using var command = connection.CreateCommand();
+        command.CommandText =
+            "SELECT COUNT(*) FROM dbo.EnrollmentOutboxMessages WHERE EventType = 'EnrollmentCreated'";
+        Assert.Equal(1, Convert.ToInt32(await command.ExecuteScalarAsync()));
+    }
+
+    [Fact]
+    public async Task CancelAndRejectDuplicateCancellation_WriteOutboxEventsOnce()
+    {
+        using var client = _factory.CreateClient();
+        using var created = await CreateEnrollmentAsync(
+            client,
+            Guid.NewGuid(),
+            Guid.NewGuid(),
+            Guid.NewGuid(),
+            "web");
+        Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+        using var document = JsonDocument.Parse(
+            await created.Content.ReadAsStringAsync());
+        var enrollmentId = document.RootElement
+            .GetProperty("enrollmentId")
+            .GetGuid();
+
+        var cancellationKey = Guid.NewGuid();
+        using var cancelled = await CancelEnrollmentAsync(
+            client, enrollmentId, cancellationKey, "No longer available");
+        Assert.Equal(HttpStatusCode.NoContent, cancelled.StatusCode);
+
+        using var cancellationReplay = await CancelEnrollmentAsync(
+            client, enrollmentId, cancellationKey, "No longer available");
+        Assert.Equal(HttpStatusCode.NoContent, cancellationReplay.StatusCode);
+        Assert.Equal(
+            "true",
+            cancellationReplay.Headers.GetValues("Idempotent-Replayed").Single());
+
+        using var rejected = await CancelEnrollmentAsync(
+            client, enrollmentId, Guid.NewGuid(), "Duplicate cancellation");
+        Assert.Equal(HttpStatusCode.Conflict, rejected.StatusCode);
+
+        await using var connection = new Microsoft.Data.SqlClient.SqlConnection(
+            _factory.SqlConnectionString);
+        await connection.OpenAsync();
+        await using var command = connection.CreateCommand();
+        command.CommandText =
+            """
+            SELECT EventType FROM dbo.EnrollmentOutboxMessages
+            WHERE PartitionKey = @enrollmentId
+            ORDER BY EventType
+            """;
+        command.Parameters.AddWithValue("@enrollmentId", enrollmentId);
+        await using var reader = await command.ExecuteReaderAsync();
+        var eventTypes = new List<string>();
+        while (await reader.ReadAsync())
+            eventTypes.Add(reader.GetString(0));
+
+        Assert.Equal(
+            ["EnrollmentCancelled", "EnrollmentCancellationRejected",
+             "EnrollmentCreated"],
+            eventTypes);
     }
 
     [Fact]
@@ -129,6 +201,22 @@ public sealed class EnrollmentContainerIntegrationTests
             courseId,
             source
         });
+        return await client.SendAsync(request);
+    }
+
+    private static async Task<HttpResponseMessage> CancelEnrollmentAsync(
+        HttpClient client,
+        Guid enrollmentId,
+        Guid idempotencyKey,
+        string reason)
+    {
+        using var request = new HttpRequestMessage(
+            HttpMethod.Post,
+            $"/api/v1/enrollments/{enrollmentId:D}/cancellations");
+        request.Headers.Add(
+            "Idempotency-Key",
+            idempotencyKey.ToString("D"));
+        request.Content = JsonContent.Create(new { reason });
         return await client.SendAsync(request);
     }
 }
